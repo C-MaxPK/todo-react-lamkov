@@ -1,1 +1,1 @@
-{tasks:[{title:'111',isDone:true,id:'2JBbylZLHzM'},{title:'222',isDone:true,id:'ct6tvbS0XLo'},{title:'333',isDone:false,id:'nK-FdmzFwRo'},{title:'444',isDone:false,id:'fHjO_cAbrF4'},{title:'555',isDone:false,id:'Eyoag9Dcm2E'}],$schema:'./node_modules/json-server/schema.json'}
+{tasks:[{title:'Первая',isDone:false,id:'IZQWvjy-GXs'},{title:'Вторая',isDone:false,id:'qMueN9Q-C_Q'},{title:'Третья',isDone:false,id:'LQs99FAzRDI'},{title:'<img>',isDone:false,id:'cPmOfkwhIpM'}],$schema:'./node_modules/json-server/schema.json'}
