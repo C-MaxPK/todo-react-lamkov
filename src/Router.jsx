@@ -1,0 +1,63 @@
+import { useEffect, useState } from 'react'
+
+const matchPath = (path, route) => {
+	const pathParts = path.split('/')
+	const routePaths = route.split('/')
+
+	if (routePaths.length !== routePaths.length) {
+		return null
+	}
+
+	const params = {}
+
+	for (let index = 0; index < routePaths.length; index++) {
+		if (routePaths[index].startsWith(':')) {
+			const paramName = routePaths[index].slice(1)
+
+			params[paramName] = pathParts[index]
+		} else if (routePaths[index] !== pathParts[index]) {
+			return null
+		}
+	}
+
+	return params
+}
+
+export const useRoute = () => {
+	const [path, setPath] = useState(window.location.pathname)
+
+	useEffect(() => {
+		const onLocationChange = () => {
+			setPath(window.location.pathname)
+		}
+
+		window.addEventListener('popstate', onLocationChange)
+
+		return () => {
+			window.removeEventListener('popstate', onLocationChange)
+		}
+	}, [])
+
+	return path
+}
+
+const Router = (props) => {
+	const { routes } = props
+	const path = useRoute()
+
+	for (const route in routes) {
+		const params = matchPath(path, route)
+
+		if (params) {
+			const Page = routes[route]
+
+			return <Page params={params} />
+		}
+	}
+
+	const NotFound = routes["*"]
+
+	return <NotFound />
+}
+
+export default Router
